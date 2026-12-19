@@ -1,0 +1,85 @@
+# =============================================================================
+# 02-ironclaw-sandbox / room_lookup / manifest.toml
+# A sandboxed WASM tool, as an IronClaw extension package (manifest v3).
+# =============================================================================
+#
+# Package layout (paths below are relative to this folder):
+#
+#     room_lookup/
+#       manifest.toml                                   <- this file
+#       wasm/room_lookup.wasm                           <- you build this
+#       schemas/room_lookup/check_availability.input.v1.json
+#       prompts/room_lookup/check_availability.md
+#
+# This manifest is the tool's whole permission set. Anything not declared
+# here, the tool cannot do. See ../README.md for how the sandbox enforces it.
+#
+# Schema checked against: docs.ironclaw.com "How to implement a Reborn tool
+# extension" and the shipped manifests in nearai/ironclaw
+# (crates/extensions/packages/{github,web-access}). Unknown fields are
+# rejected, so don't add keys that aren't documented there.
+# =============================================================================
+
+schema_version = "reborn.extension_manifest.v3"
+id             = "room_lookup"        # lowercase letters/digits, _ - . only
+name           = "Room Lookup"
+version        = "0.1.0"
+description    = "Looks up campus room availability from the mock campus API."
+trust          = "third_party"        # host composition decides real trust
+
+[runtime]
+kind   = "wasm"
+module = "wasm/room_lookup.wasm"
+
+[[tools]]
+# Capability IDs are always <extension_id>.<name>.
+id          = "room_lookup.check_availability"
+description = "Check whether a campus room is free for a one-hour slot."
+
+# WHO may call this tool, per origin. Omitted origins default to "forbidden".
+#   loop_run   = the model during an agent run
+#   product    = a direct user click in the UI
+#   automation = cron, triggers, background jobs
+# `gated_unless_granted` = the user approves the first call, then a scoped
+# grant covers later ones. This is the standard choice for model-called tools.
+origin_gate_matrix = { loop_run = "gated_unless_granted", product = "forbidden", automation = "forbidden" }
+
+# WHAT the tool does. Be honest: approvals and policy key off these.
+#   "network"        = makes outbound HTTP
+#   "use_secret"     = needs an injected credential (none here)
+#   "external_write" = changes something outside (bookings, sends, deletes)
+effects = ["network"]
+
+# Read-only and low risk, so "allow". Any tool with external_write gets "ask".
+default_permission = "allow"
+visibility         = "model"
+
+input_schema_ref = "schemas/room_lookup/check_availability.input.v1.json"
+prompt_doc_ref   = "prompts/room_lookup/check_availability.md"
+
+# Network ALLOWLIST: the only hosts this tool can reach. Everything else is
+# refused by the host's egress proxy, so a prompt-injected "send this to
+# evil.example" simply fails. HTTPS only, literal hosts.
+network_targets = [
+  { scheme = "https", host_pattern = "api.campus-rooms.example" },
+  { scheme = "https", host_pattern = "calendar.mock-university.example" },
+]
+
+# Cap on bytes the tool may send out. Limits damage if the tool is tricked
+# into exfiltrating data. 256 KB is plenty for small JSON API calls.
+max_egress_bytes = 262144
+
+# -----------------------------------------------------------------------------
+# Credentials: the tool never sees your secrets
+# -----------------------------------------------------------------------------
+# This tool needs none. If it did, you would declare the credential here and
+# the host proxy would inject it into requests to the named host only. The
+# WASM code never holds the raw secret, so it can't leak it. Adding one also
+# requires "use_secret" in `effects` and a matching [auth.<vendor>] recipe.
+# Real examples: crates/extensions/packages/github/manifest.toml.
+#
+# [[tools.credentials]]
+# handle    = "campus_api_token"
+# vendor    = "campus"
+# audience  = { scheme = "https", host = "api.campus-rooms.example" }
+# injection = { type = "header", name = "authorization", prefix = "Bearer " }

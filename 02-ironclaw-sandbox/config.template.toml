@@ -1,0 +1,92 @@
+# =============================================================================
+# 02-ironclaw-sandbox / config.template.toml
+# IronClaw (Reborn) runtime configuration TEMPLATE.
+# =============================================================================
+#
+# IronClaw reads its config from ~/.ironclaw/reborn/config.toml, not from this
+# repo. To use this template:
+#
+#     ironclaw config path                       # confirm where your home is
+#     cp config.template.toml ~/.ironclaw/reborn/config.toml
+#     ironclaw doctor                            # checks the file loads
+#
+# Or run `ironclaw config init` for the stock template and copy in the blocks
+# you need.
+#
+# Precedence: compiled defaults < config.toml < env vars < CLI flags.
+#
+# SECRETS NEVER GO IN THIS FILE. Fields ending in `_env` take an environment
+# variable NAME. IronClaw rejects a pasted key value at parse time.
+#
+# Schema checked against: docs.ironclaw.com (Configuration, Inference
+# Providers) and nearai/ironclaw `ironclaw config init`, api_version below.
+# =============================================================================
+
+api_version = "ironclaw.runtime/v1"
+
+[boot]
+# Single user on your own laptop. Do NOT use `local-dev-yolo`: it gives the
+# agent access to your host filesystem.
+profile = "local-dev"
+
+[identity]
+default_owner = "reborn-cli"
+
+# -----------------------------------------------------------------------------
+# LLM: LOCAL OLLAMA BY DEFAULT ($0)
+# -----------------------------------------------------------------------------
+# `provider_id` selects a provider from IronClaw's built-in catalog.
+# Always set provider_id together with the [llm.default] header. An empty
+# [llm.default] fails to load.
+[llm.default]
+provider_id = "ollama"
+model       = "llama3.1:8b"            # Code agents: "qwen2.5-coder:7b"
+# base_url  = "http://localhost:11434"  # Ollama's default, only set if changed
+
+# -----------------------------------------------------------------------------
+# PRODUCTION: NEAR AI Cloud, TEE-hosted model
+# -----------------------------------------------------------------------------
+# To switch, comment out the [llm.default] block above and uncomment this one.
+# Alternatively: `ironclaw models set-provider nearai --model <id>`.
+# Then run `ironclaw models status` to confirm it resolves.
+#
+# Pick a TEE-hosted model (TEE badge at https://cloud.near.ai/models). These
+# run on NEAR AI's own GPUs inside Intel TDX confidential VMs, so prompts and
+# outputs are hidden even from the host operator, and the hardware produces an
+# attestation quote you can verify. IronClaw has no built-in "require
+# attestation" switch: verify the quote yourself with ../03-attestation.
+#
+# Every other model in the catalog (GPT, Claude, Gemini, and some open models
+# like DeepSeek and Kimi) is proxied to another provider. Only NEAR's gateway
+# is verified, not where the model runs, so don't call those "private". Some
+# also cost 10-100x more per token. Ask your mentor before using one.
+#
+# [llm.default]
+# provider_id = "nearai"
+# model       = "z-ai/glm-5.3-flash"   # TEE-hosted, supports tools, cheapest
+# api_key_env = "NEARAI_API_KEY"       # env var NAME, never the key itself
+
+# -----------------------------------------------------------------------------
+# BUDGET: stop a runaway agent from burning your credits
+# -----------------------------------------------------------------------------
+# IronClaw caps spend in USD rather than by iteration count. 0 = unlimited.
+# Compiled defaults are $5/day per user and $2/day per project. Each member is
+# planned to get $5/month on NEAR AI (to be confirmed), so cap far below that.
+[budget]
+user_daily_usd    = 0.50
+project_daily_usd = 0.50
+warn_at           = 0.75   # fraction of the cap: warn
+pause_at          = 0.90   # fraction of the cap: pause and ask for approval
+
+# -----------------------------------------------------------------------------
+# NOT CONFIGURED HERE
+# -----------------------------------------------------------------------------
+# - System prompt / persona: write identity files in the agent's workspace
+#   (docs: Capabilities > Memory > Identity Files).
+# - Tools: each tool is an extension package with its own manifest.toml (see
+#   ./room_lookup/). Import it from Extensions in the web UI, then
+#   `ironclaw extension install room_lookup`.
+# - MCP servers: also extensions, declared with an `[mcp]` section in a
+#   manifest. IronClaw only speaks HTTP(S) to MCP servers. It REJECTS stdio, so
+#   ../01-mcp-starter (stdio) cannot be attached as it stands.
+# - Channels (Slack, Telegram): installed as extensions from the web UI.

@@ -1,0 +1,20 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+# Real IronClaw config lives in ~/.ironclaw/reborn/; ignore stray copies
+02-ironclaw-sandbox/config.toml
+# Built WASM tools
+*.wasm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

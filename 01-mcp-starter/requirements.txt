@@ -1,0 +1,13 @@
+# Official MCP Python SDK (includes FastMCP and the `mcp dev` inspector CLI)
+mcp[cli]>=1.9
+# Local LLM via Ollama: the $0 default
+langchain-ollama>=0.3
+# Bridges MCP tools into LangChain/LangGraph tools
+langchain-mcp-adapters>=0.1
+# Agent runtime (ReAct loop)
+langgraph>=0.4,<1
+# Loads settings from .env
+python-dotenv>=1.0
+
+# Optional: only needed for LLM_BACKEND=nearai (NEAR AI Cloud, OpenAI-compatible API)
+# langchain-openai>=0.3
