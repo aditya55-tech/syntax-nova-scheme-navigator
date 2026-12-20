@@ -1,3 +1,16 @@
+# Syntax Nova: Government Scheme Navigator
+
+A voice-first, multilingual WhatsApp agent that finds the government schemes a
+family qualifies for, with the exact rule and official source for each, and a
+human volunteer approving every message. Built on the ArQ × NEAR AI Builder Kit
+(below).
+
+- **Our code:** [`navigator/`](navigator/): setup, demo and design
+- **Tests:** [`TESTING.md`](TESTING.md)
+- **Quick demo (no LLM needed):** `python -m navigator.demo chat --persona navigator/personas/sunita_mr.json`
+
+---
+
 # ArQ × NEAR AI — Builder Kit
 
 Starter code for the **6-month AI Agent Builder Cohort** (18 student teams).

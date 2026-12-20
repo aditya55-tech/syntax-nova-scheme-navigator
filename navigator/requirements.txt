@@ -1,0 +1,10 @@
+# Same stack as the Builder Kit's 01-mcp-starter
+mcp[cli]>=1.9
+langchain-ollama>=0.3
+langchain-mcp-adapters>=0.1
+langgraph>=0.4,<1
+python-dotenv>=1.0
+# Tests
+pytest>=8
+# Optional: only for LLM_BACKEND=nearai
+# langchain-openai>=0.3

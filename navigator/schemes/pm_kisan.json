@@ -1,0 +1,55 @@
+{
+  "id": "pm_kisan",
+  "level": "central",
+  "name": {
+    "en": "PM-KISAN Samman Nidhi",
+    "hi": "पीएम किसान सम्मान निधि",
+    "mr": "पीएम किसान सन्मान निधी"
+  },
+  "benefit": {
+    "en": "₹6,000 a year, paid in 3 instalments of ₹2,000 into your bank account",
+    "hi": "हर साल ₹6,000, ₹2,000 की 3 किस्तों में सीधे बैंक खाते में",
+    "mr": "दरवर्षी ₹6,000, ₹2,000 च्या 3 हप्त्यांत थेट बँक खात्यात"
+  },
+  "annual_value_inr": 6000,
+  "source_url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf",
+  "last_verified": "2026-12-20",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "owns_farmland",
+      "op": "eq",
+      "value": true,
+      "explain": {
+        "en": "The family owns cultivable land in its own name",
+        "hi": "परिवार के नाम पर खेती की ज़मीन है",
+        "mr": "कुटुंबाच्या नावावर शेतजमीन आहे"
+      }
+    },
+    {
+      "field": "family_income_tax_payer",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "Nobody in the family paid income tax last year",
+        "hi": "परिवार में किसी ने पिछले साल इनकम टैक्स नहीं भरा",
+        "mr": "कुटुंबातील कोणीही मागच्या वर्षी आयकर भरला नाही"
+      }
+    },
+    {
+      "field": "family_govt_employee",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "Nobody in the family is a government employee (Group D / MTS staff are exempt from this exclusion)",
+        "hi": "परिवार में कोई सरकारी कर्मचारी नहीं है (ग्रुप D / MTS को छूट है)",
+        "mr": "कुटुंबात कोणी सरकारी कर्मचारी नाही (गट ड / MTS ला सूट आहे)"
+      }
+    }
+  ],
+  "documents": {
+    "en": ["Aadhaar card", "Land record (7/12 extract)", "Bank passbook linked to Aadhaar"],
+    "hi": ["आधार कार्ड", "ज़मीन का रिकॉर्ड (7/12 उतारा)", "आधार से जुड़ी बैंक पासबुक"],
+    "mr": ["आधार कार्ड", "7/12 उतारा", "आधारशी जोडलेले बँक पासबुक"]
+  }
+}

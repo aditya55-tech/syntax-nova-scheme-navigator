@@ -1,0 +1,7 @@
+{
+  "name": "Ramesh",
+  "lang": "hi",
+  "about": "Synthetic persona. 52-year-old farmer in Raigad with his own land, earns Rs 9,000 a month, family income Rs 1.2 lakh a year.",
+  "answers": ["52", "2", "1", "1", "9000", "120000", "2", "2"],
+  "expected": {"pm_kisan": "eligible"}
+}

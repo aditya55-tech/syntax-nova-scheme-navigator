@@ -1,0 +1,7 @@
+{
+  "name": "Sunita",
+  "lang": "mr",
+  "about": "Synthetic persona. 34-year-old domestic worker in Navi Mumbai, earns Rs 8,000 a month, family income Rs 1.5 lakh a year.",
+  "answers": ["३४", "1", "1", "2", "8000", "150000", "2", "2"],
+  "expected": {"ladki_bahin": "maybe", "pm_sym": "eligible", "apy": "maybe"}
+}
