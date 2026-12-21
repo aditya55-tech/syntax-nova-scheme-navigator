@@ -1,5 +1,5 @@
 # Same stack as the Builder Kit's 01-mcp-starter
-mcp[cli]>=1.9
+mcp[cli]>=1.9,<2  # mcp 2.x renamed FastMCP; the Builder Kit uses the 1.x API
 langchain-ollama>=0.3
 langchain-mcp-adapters>=0.1
 langgraph>=0.4,<1

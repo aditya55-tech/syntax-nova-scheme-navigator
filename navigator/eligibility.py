@@ -17,6 +17,19 @@ A profile is a flat dict, e.g.::
 A field that is missing or ``None`` means "we don't know yet". A scheme whose
 only open questions are unknown fields comes back as ``maybe`` with the list of
 things to confirm, never as a guess.
+
+A rule is either a simple check on one field::
+
+    {"field": "age", "op": "between", "value": [18, 40], "explain": {...}}
+
+or an "any of" group, which passes when at least one of its checks passes::
+
+    {"any": [{"field": "ration_card", "op": "in", "value": ["yellow"]},
+             {"field": "family_income_annual", "op": "lte", "value": 21000}],
+     "explain": {...}}
+
+An "any" group fails only when every check in it fails, and is unknown when
+none passed and at least one is unknown.
 """
 
 from __future__ import annotations
@@ -61,6 +74,7 @@ class SchemeResult:
             "name": scheme["name"][lang],
             "status": self.status,
             "benefit": scheme["benefit"][lang],
+            "annual_value_inr": scheme.get("annual_value_inr", 0),
             "rules_matched": explain(self.passed),
             "rules_failed": explain(self.failed),
             "to_confirm": explain(self.missing),
@@ -89,21 +103,43 @@ def _validate_scheme(scheme: dict, filename: str) -> None:
             if lang not in scheme[key]:
                 raise ValueError(f"{filename}: '{key}' has no '{lang}' text")
     for rule in scheme["rules"]:
-        if rule.get("op") not in _OPS:
-            raise ValueError(f"{filename}: unknown op {rule.get('op')!r} in {rule}")
+        checks = rule["any"] if "any" in rule else [rule]
+        if not checks:
+            raise ValueError(f"{filename}: empty 'any' group in {rule}")
+        for check in checks:
+            if "field" not in check or check.get("op") not in _OPS:
+                raise ValueError(f"{filename}: bad check {check}")
         for lang in LANGS:
             if lang not in rule.get("explain", {}):
-                raise ValueError(f"{filename}: rule on '{rule.get('field')}' has no '{lang}' explanation")
+                raise ValueError(f"{filename}: rule {rule_fields(rule)} has no '{lang}' explanation")
+
+
+def rule_fields(rule: dict) -> list[str]:
+    """The profile fields a rule reads."""
+    return [c["field"] for c in rule["any"]] if "any" in rule else [rule["field"]]
+
+
+def check_rule(profile: dict[str, Any], rule: dict) -> bool | None:
+    """True if the rule passes, False if it fails, None if we can't tell yet."""
+    if "any" in rule:
+        outcomes = [check_rule(profile, check) for check in rule["any"]]
+        if True in outcomes:
+            return True
+        return None if None in outcomes else False
+    value = profile.get(rule["field"])
+    if value is None:
+        return None
+    return bool(_OPS[rule["op"]](value, rule["value"]))
 
 
 def evaluate(profile: dict[str, Any], scheme: dict) -> SchemeResult:
     """Check one profile against one scheme. Deterministic, no LLM."""
     result = SchemeResult(scheme_id=scheme["id"], status=ELIGIBLE)
     for rule in scheme["rules"]:
-        value = profile.get(rule["field"])
-        if value is None:
+        outcome = check_rule(profile, rule)
+        if outcome is None:
             result.missing.append(rule)
-        elif _OPS[rule["op"]](value, rule["value"]):
+        elif outcome:
             result.passed.append(rule)
         else:
             result.failed.append(rule)
@@ -113,6 +149,17 @@ def evaluate(profile: dict[str, Any], scheme: dict) -> SchemeResult:
     elif result.missing:
         result.status = MAYBE
     return result
+
+
+def open_fields(profile: dict[str, Any], scheme: dict) -> set[str]:
+    """Fields we still need to decide this scheme. Empty once it has failed.
+
+    The adaptive interview uses this to pick the most useful next question.
+    """
+    result = evaluate(profile, scheme)
+    if result.status == NOT_ELIGIBLE:
+        return set()
+    return {f for rule in result.missing for f in rule_fields(rule) if profile.get(f) is None}
 
 
 def find_schemes(profile: dict[str, Any], lang: str = "en",

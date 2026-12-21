@@ -71,6 +71,10 @@ def check_eligibility(
     epfo_esic_nps_member: Optional[bool] = None,
     has_bank_account: Optional[bool] = None,
     family_owns_four_wheeler: Optional[bool] = None,
+    ration_card: Optional[Literal["yellow", "orange", "white", "none"]] = None,
+    household_has_lpg: Optional[bool] = None,
+    is_pregnant: Optional[bool] = None,
+    has_girl_born_after_apr_2023: Optional[bool] = None,
 ) -> dict:
     """Find the government schemes a person may qualify for.
 
@@ -94,6 +98,10 @@ def check_eligibility(
         epfo_esic_nps_member: True if the person is in EPFO, ESIC or NPS.
         has_bank_account: True if the person has a savings bank or post office account.
         family_owns_four_wheeler: True if the family owns a car (a tractor doesn't count).
+        ration_card: Colour of the family's ration card: "yellow", "orange", "white", or "none".
+        household_has_lpg: True if the household already has an LPG gas connection.
+        is_pregnant: True if the person is pregnant now.
+        has_girl_born_after_apr_2023: True if the person has a daughter born on or after 1 April 2023.
     """
     profile = {k: v for k, v in locals().items() if k != "lang" and v is not None}
     if age is not None and not 0 <= age <= 120:

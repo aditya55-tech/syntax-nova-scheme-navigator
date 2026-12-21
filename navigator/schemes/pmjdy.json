@@ -1,0 +1,57 @@
+{
+  "id": "pmjdy",
+  "level": "central",
+  "name": {
+    "en": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+    "hi": "प्रधानमंत्री जन धन योजना (PMJDY)",
+    "mr": "प्रधानमंत्री जन धन योजना (PMJDY)"
+  },
+  "benefit": {
+    "en": "Zero-balance bank account with a RuPay card, ₹2 lakh accident cover and an overdraft of up to ₹10,000. Most other schemes pay into this account",
+    "hi": "ज़ीरो बैलेंस बैंक खाता, RuPay कार्ड, ₹2 लाख दुर्घटना बीमा और ₹10,000 तक ओवरड्राफ्ट। ज़्यादातर योजनाओं का पैसा इसी खाते में आता है",
+    "mr": "शून्य शिल्लक बँक खाते, RuPay कार्ड, ₹2 लाख अपघात विमा आणि ₹10,000 पर्यंत ओव्हरड्राफ्ट. बहुतेक योजनांचे पैसे याच खात्यात येतात"
+  },
+  "annual_value_inr": 0,
+  "source_url": "https://pmjdy.gov.in/scheme",
+  "last_verified": "2026-12-21",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "has_bank_account",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "Does not have a bank account yet",
+        "hi": "अभी बैंक खाता नहीं है",
+        "mr": "अजून बँक खाते नाही"
+      }
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 10,
+      "explain": {
+        "en": "Age 10 or more",
+        "hi": "उम्र 10 साल या ज़्यादा",
+        "mr": "वय 10 वर्षे किंवा जास्त"
+      }
+    }
+  ],
+  "documents": {
+    "en": [
+      "Aadhaar card",
+      "Passport-size photo",
+      "Mobile number"
+    ],
+    "hi": [
+      "आधार कार्ड",
+      "पासपोर्ट साइज़ फ़ोटो",
+      "मोबाइल नंबर"
+    ],
+    "mr": [
+      "आधार कार्ड",
+      "पासपोर्ट आकाराचा फोटो",
+      "मोबाईल नंबर"
+    ]
+  }
+}

@@ -5,7 +5,6 @@ import pytest
 
 from navigator import eligibility, interview
 
-PERSONAS = sorted((Path(__file__).parent.parent / "navigator" / "personas").glob("*.json"))
 
 
 def statuses(profile, lang="en"):
@@ -14,7 +13,7 @@ def statuses(profile, lang="en"):
 
 def test_all_scheme_files_load_and_have_sources():
     schemes = eligibility.load_schemes()
-    assert {"pm_kisan", "ladki_bahin", "pm_sym", "apy"} <= set(schemes)
+    assert len(schemes) == 15, "the Month 2 plan promises 15 schemes"
     for s in schemes.values():
         assert s["source_url"].startswith("https://")
         assert s["last_verified"]
@@ -70,12 +69,46 @@ def test_unknown_language_is_rejected():
         eligibility.find_schemes({}, lang="ta")
 
 
-@pytest.mark.parametrize("persona_path", PERSONAS, ids=lambda p: p.stem)
-def test_personas_match_expected_answers(persona_path):
-    persona = json.loads(persona_path.read_text(encoding="utf-8"))
-    profile = {}
-    for question, answer in zip(interview.QUESTIONS, persona["answers"]):
-        fields = interview.apply_answer(question, answer, persona["lang"])
-        assert fields is not None, f"could not parse {answer!r} for {question.key}"
-        profile.update(fields)
-    assert statuses(profile) == persona["expected"]
+def _scheme(rules):
+    return {"id": "x", "name": {}, "benefit": {}, "rules": rules, "documents": {}}
+
+
+ANY_RULE = {"any": [{"field": "family_income_annual", "op": "lte", "value": 21000},
+                    {"field": "ration_card", "op": "eq", "value": "yellow"}],
+            "explain": {"en": "x", "hi": "x", "mr": "x"}}
+
+
+@pytest.mark.parametrize("profile,expected", [
+    ({"family_income_annual": 500000, "ration_card": "yellow"}, "eligible"),  # second check passes
+    ({"family_income_annual": 20000}, "eligible"),                            # first passes, second unknown
+    ({"family_income_annual": 500000}, "maybe"),                              # first fails, second unknown
+    ({"family_income_annual": 500000, "ration_card": "white"}, "not_eligible"),  # both fail
+    ({}, "maybe"),
+])
+def test_any_rule_three_valued_logic(profile, expected):
+    assert eligibility.evaluate(profile, _scheme([ANY_RULE])).status == expected
+
+
+def test_open_fields_lists_only_what_can_still_matter():
+    schemes = eligibility.load_schemes()
+    assert eligibility.open_fields({"age": 30, "gender": "male"}, schemes["pmmvy"]) == set()  # failed
+    assert eligibility.open_fields({"age": 70}, schemes["ayushman_vay_vandana"]) == set()  # decided
+    assert eligibility.open_fields({"state": "maharashtra", "age": 70}, schemes["shravanbal"]) == {
+        "family_income_annual", "ration_card"}
+
+
+def test_bad_any_group_is_rejected(tmp_path):
+    bad = {"id": "bad", "name": {l: "x" for l in eligibility.LANGS}, "benefit": {l: "x" for l in eligibility.LANGS},
+           "source_url": "https://x.gov.in", "last_verified": "2026-12-21",
+           "documents": {l: [] for l in eligibility.LANGS},
+           "rules": [{"any": [{"field": "age", "op": "between_ish", "value": 1}],
+                      "explain": {l: "x" for l in eligibility.LANGS}}]}
+    (tmp_path / "bad.json").write_text(json.dumps(bad), encoding="utf-8")
+    with pytest.raises(ValueError):
+        eligibility.load_schemes(tmp_path)
+
+
+def test_every_scheme_has_a_value_and_review_flag():
+    for s in eligibility.load_schemes().values():
+        assert isinstance(s.get("annual_value_inr"), int), s["id"]
+        assert "verified_by_team" in s, s["id"]

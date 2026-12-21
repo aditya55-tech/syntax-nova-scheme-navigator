@@ -1,7 +1,26 @@
 {
   "name": "Priya",
   "lang": "hi",
-  "about": "Synthetic persona. 29-year-old salaried woman whose family pays income tax. Ladki Bahin is ruled out; APY stays 'maybe' because she may not pay tax herself.",
-  "answers": ["29", "1", "1", "3", "40000", "600000", "1", "2"],
-  "expected": {"apy": "maybe"}
+  "about": "Synthetic persona. 29-year-old salaried woman whose family pays income tax, white ration card. Ladki Bahin is ruled out; APY stays 'maybe' because she may not pay tax herself, and MJPJAY stays 'maybe' because the 8 questions run out before the state question.",
+  "answers": {
+    "age": "29",
+    "gender": "1",
+    "state": "1",
+    "occupation": "3",
+    "monthly_income": "40000",
+    "family_income_annual": "600000",
+    "family_tax_or_govt_job": "1",
+    "has_bank_account": "1",
+    "ration_card": "3",
+    "family_owns_four_wheeler": "1",
+    "household_has_lpg": "1",
+    "is_pregnant": "2",
+    "has_girl_born_after_apr_2023": "2"
+  },
+  "expected": {
+    "pmjjby": "eligible",
+    "pmsby": "eligible",
+    "apy": "maybe",
+    "mjpjay_pmjay": "maybe"
+  }
 }

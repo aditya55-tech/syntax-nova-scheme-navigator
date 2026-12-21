@@ -1,0 +1,44 @@
+{
+  "id": "mjpjay_pmjay",
+  "level": "state",
+  "name": {
+    "en": "Mahatma Jyotirao Phule Jan Arogya Yojana with Ayushman Bharat (MJPJAY + PM-JAY)",
+    "hi": "महात्मा ज्योतिराव फुले जन आरोग्य योजना और आयुष्मान भारत (MJPJAY + PM-JAY)",
+    "mr": "महात्मा ज्योतिराव फुले जन आरोग्य योजना व आयुष्मान भारत (MJPJAY + PM-JAY)"
+  },
+  "benefit": {
+    "en": "Free hospital treatment up to ₹5 lakh per family per year at listed hospitals",
+    "hi": "सूचीबद्ध अस्पतालों में हर परिवार को सालाना ₹5 लाख तक मुफ़्त इलाज",
+    "mr": "यादीतील रुग्णालयांमध्ये प्रत्येक कुटुंबाला वर्षाला ₹5 लाखांपर्यंत मोफत उपचार"
+  },
+  "annual_value_inr": 0,
+  "source_url": "https://www.jeevandayee.gov.in/",
+  "last_verified": "2026-12-21",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "state",
+      "op": "eq",
+      "value": "maharashtra",
+      "explain": {
+        "en": "Lives in Maharashtra (since 2024 the scheme covers all residents with a ration card or domicile certificate)",
+        "hi": "महाराष्ट्र में रहते हैं (2024 से राशन कार्ड या अधिवास प्रमाणपत्र वाले सभी निवासी शामिल)",
+        "mr": "महाराष्ट्रात राहतात (2024 पासून रेशन कार्ड किंवा अधिवास प्रमाणपत्र असलेले सर्व रहिवासी पात्र)"
+      }
+    }
+  ],
+  "documents": {
+    "en": [
+      "Aadhaar card",
+      "Ration card (any colour) or domicile certificate"
+    ],
+    "hi": [
+      "आधार कार्ड",
+      "राशन कार्ड (किसी भी रंग का) या अधिवास प्रमाणपत्र"
+    ],
+    "mr": [
+      "आधार कार्ड",
+      "रेशन कार्ड (कोणत्याही रंगाचे) किंवा अधिवास प्रमाणपत्र"
+    ]
+  }
+}

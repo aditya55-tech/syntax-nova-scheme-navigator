@@ -1,0 +1,60 @@
+{
+  "id": "pmjjby",
+  "level": "central",
+  "name": {
+    "en": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+    "hi": "प्रधानमंत्री जीवन ज्योति बीमा योजना (PMJJBY)",
+    "mr": "प्रधानमंत्री जीवन ज्योती विमा योजना (PMJJBY)"
+  },
+  "benefit": {
+    "en": "₹2 lakh life insurance for ₹436 a year, paid automatically from your bank account",
+    "hi": "₹436 सालाना में ₹2 लाख का जीवन बीमा, बैंक खाते से अपने आप कटता है",
+    "mr": "वर्षाला ₹436 मध्ये ₹2 लाखाचा जीवन विमा, बँक खात्यातून आपोआप कापला जातो"
+  },
+  "annual_value_inr": 0,
+  "source_url": "https://www.jansuraksha.gov.in/",
+  "last_verified": "2026-12-21",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "age",
+      "op": "between",
+      "value": [
+        18,
+        50
+      ],
+      "explain": {
+        "en": "Age between 18 and 50",
+        "hi": "उम्र 18 से 50 साल",
+        "mr": "वय 18 ते 50 वर्षे"
+      }
+    },
+    {
+      "field": "has_bank_account",
+      "op": "eq",
+      "value": true,
+      "explain": {
+        "en": "Has a savings bank or post office account",
+        "hi": "बैंक या पोस्ट ऑफिस में बचत खाता है",
+        "mr": "बँक किंवा पोस्टात बचत खाते आहे"
+      }
+    }
+  ],
+  "documents": {
+    "en": [
+      "Aadhaar card",
+      "Savings bank account",
+      "Consent-cum-declaration form"
+    ],
+    "hi": [
+      "आधार कार्ड",
+      "बचत बैंक खाता",
+      "सहमति-सह-घोषणा फ़ॉर्म"
+    ],
+    "mr": [
+      "आधार कार्ड",
+      "बचत बँक खाते",
+      "संमती-नि-घोषणा अर्ज"
+    ]
+  }
+}

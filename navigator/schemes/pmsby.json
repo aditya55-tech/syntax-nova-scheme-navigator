@@ -1,0 +1,60 @@
+{
+  "id": "pmsby",
+  "level": "central",
+  "name": {
+    "en": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+    "hi": "प्रधानमंत्री सुरक्षा बीमा योजना (PMSBY)",
+    "mr": "प्रधानमंत्री सुरक्षा विमा योजना (PMSBY)"
+  },
+  "benefit": {
+    "en": "₹2 lakh accident insurance (₹1 lakh for partial disability) for ₹20 a year",
+    "hi": "₹20 सालाना में ₹2 लाख दुर्घटना बीमा (आंशिक विकलांगता पर ₹1 लाख)",
+    "mr": "वर्षाला ₹20 मध्ये ₹2 लाख अपघात विमा (आंशिक अपंगत्वासाठी ₹1 लाख)"
+  },
+  "annual_value_inr": 0,
+  "source_url": "https://www.jansuraksha.gov.in/",
+  "last_verified": "2026-12-21",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "age",
+      "op": "between",
+      "value": [
+        18,
+        70
+      ],
+      "explain": {
+        "en": "Age between 18 and 70",
+        "hi": "उम्र 18 से 70 साल",
+        "mr": "वय 18 ते 70 वर्षे"
+      }
+    },
+    {
+      "field": "has_bank_account",
+      "op": "eq",
+      "value": true,
+      "explain": {
+        "en": "Has a savings bank or post office account",
+        "hi": "बैंक या पोस्ट ऑफिस में बचत खाता है",
+        "mr": "बँक किंवा पोस्टात बचत खाते आहे"
+      }
+    }
+  ],
+  "documents": {
+    "en": [
+      "Aadhaar card",
+      "Savings bank account",
+      "Consent-cum-declaration form"
+    ],
+    "hi": [
+      "आधार कार्ड",
+      "बचत बैंक खाता",
+      "सहमति-सह-घोषणा फ़ॉर्म"
+    ],
+    "mr": [
+      "आधार कार्ड",
+      "बचत बँक खाते",
+      "संमती-नि-घोषणा अर्ज"
+    ]
+  }
+}

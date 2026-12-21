@@ -1,0 +1,87 @@
+{
+  "id": "pmuy",
+  "level": "central",
+  "name": {
+    "en": "Pradhan Mantri Ujjwala Yojana 2.0 (PMUY)",
+    "hi": "प्रधानमंत्री उज्ज्वला योजना 2.0 (PMUY)",
+    "mr": "प्रधानमंत्री उज्ज्वला योजना 2.0 (PMUY)"
+  },
+  "benefit": {
+    "en": "Free LPG connection: deposit-free cylinder, regulator, first refill and a two-burner stove",
+    "hi": "मुफ़्त LPG कनेक्शन: बिना जमा राशि सिलेंडर, रेगुलेटर, पहली रिफ़िल और दो बर्नर चूल्हा",
+    "mr": "मोफत LPG जोडणी: अनामत रकमेशिवाय सिलेंडर, रेग्युलेटर, पहिली रिफिल आणि दोन बर्नरची शेगडी"
+  },
+  "annual_value_inr": 0,
+  "source_url": "https://pmuy.gov.in/faq.html",
+  "last_verified": "2026-12-21",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "gender",
+      "op": "eq",
+      "value": "female",
+      "explain": {
+        "en": "Is a woman",
+        "hi": "महिला हैं",
+        "mr": "स्त्री आहेत"
+      }
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18,
+      "explain": {
+        "en": "Age 18 or more",
+        "hi": "उम्र 18 साल या ज़्यादा",
+        "mr": "वय 18 वर्षे किंवा जास्त"
+      }
+    },
+    {
+      "field": "household_has_lpg",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "No LPG connection in the household yet",
+        "hi": "घर में अभी LPG कनेक्शन नहीं है",
+        "mr": "घरात अजून LPG जोडणी नाही"
+      }
+    },
+    {
+      "any": [
+        {
+          "field": "ration_card",
+          "op": "in",
+          "value": [
+            "yellow",
+            "orange"
+          ]
+        }
+      ],
+      "explain": {
+        "en": "Poor household: yellow or orange ration card (SC/ST and other listed groups also qualify; ask a volunteer)",
+        "hi": "गरीब परिवार: पीला या केसरी राशन कार्ड (SC/ST और अन्य सूचीबद्ध वर्ग भी पात्र; स्वयंसेवक से पूछें)",
+        "mr": "गरीब कुटुंब: पिवळे किंवा केशरी रेशन कार्ड (SC/ST व इतर यादीतील गटही पात्र; स्वयंसेवकाला विचारा)"
+      }
+    }
+  ],
+  "documents": {
+    "en": [
+      "Aadhaar card",
+      "Ration card",
+      "Bank account details",
+      "KYC form"
+    ],
+    "hi": [
+      "आधार कार्ड",
+      "राशन कार्ड",
+      "बैंक खाते की जानकारी",
+      "KYC फ़ॉर्म"
+    ],
+    "mr": [
+      "आधार कार्ड",
+      "रेशन कार्ड",
+      "बँक खात्याची माहिती",
+      "KYC अर्ज"
+    ]
+  }
+}

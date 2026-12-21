@@ -1,0 +1,79 @@
+{
+  "id": "shravanbal",
+  "level": "state",
+  "name": {
+    "en": "Shravanbal Seva Rajya Nivruttivetan Yojana (old-age pension)",
+    "hi": "श्रावणबाळ सेवा राज्य निवृत्तिवेतन योजना (वृद्धावस्था पेंशन)",
+    "mr": "श्रावणबाळ सेवा राज्य निवृत्तीवेतन योजना (वृद्धापकाळ पेन्शन)"
+  },
+  "benefit": {
+    "en": "Monthly pension of ₹1,500 for people aged 65 and above (Maharashtra raised some pensions in 2025; a volunteer confirms the current amount)",
+    "hi": "65 साल से ऊपर के लोगों को ₹1,500 महीना पेंशन (2025 में कुछ पेंशन बढ़ीं; स्वयंसेवक अभी की रक़म पक्की करेंगे)",
+    "mr": "65 वर्षांवरील व्यक्तींना दरमहा ₹1,500 पेन्शन (2025 मध्ये काही पेन्शन वाढल्या; स्वयंसेवक सध्याची रक्कम निश्चित करतील)"
+  },
+  "annual_value_inr": 18000,
+  "source_url": "https://pune.gov.in/?p=23813",
+  "last_verified": "2026-12-21",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "state",
+      "op": "eq",
+      "value": "maharashtra",
+      "explain": {
+        "en": "Lives in Maharashtra",
+        "hi": "महाराष्ट्र में रहते हैं",
+        "mr": "महाराष्ट्रात राहतात"
+      }
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 65,
+      "explain": {
+        "en": "Age 65 or more",
+        "hi": "उम्र 65 साल या ज़्यादा",
+        "mr": "वय 65 वर्षे किंवा जास्त"
+      }
+    },
+    {
+      "any": [
+        {
+          "field": "family_income_annual",
+          "op": "lte",
+          "value": 21000
+        },
+        {
+          "field": "ration_card",
+          "op": "eq",
+          "value": "yellow"
+        }
+      ],
+      "explain": {
+        "en": "Family income up to ₹21,000 a year, or a BPL (yellow) ration card",
+        "hi": "परिवार की सालाना आय ₹21,000 तक, या BPL (पीला) राशन कार्ड",
+        "mr": "कुटुंबाचे वार्षिक उत्पन्न ₹21,000 पर्यंत, किंवा BPL (पिवळे) रेशन कार्ड"
+      }
+    }
+  ],
+  "documents": {
+    "en": [
+      "Aadhaar card",
+      "Age proof",
+      "Income certificate or BPL card",
+      "Bank account details"
+    ],
+    "hi": [
+      "आधार कार्ड",
+      "उम्र का सबूत",
+      "आय प्रमाणपत्र या BPL कार्ड",
+      "बैंक खाते की जानकारी"
+    ],
+    "mr": [
+      "आधार कार्ड",
+      "वयाचा पुरावा",
+      "उत्पन्नाचा दाखला किंवा BPL कार्ड",
+      "बँक खात्याची माहिती"
+    ]
+  }
+}

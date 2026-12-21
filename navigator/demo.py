@@ -38,21 +38,24 @@ def console_transport(to: str, text: str) -> None:
     print(f"\n📱 SENT to {to} on WhatsApp (demo):\n{'-' * 50}\n{text}\n{'-' * 50}")
 
 
-def run_interview(lang: str, answers: list[str] | None, name: str) -> dict:
-    """Ask the questions. With ``answers`` it replays them; otherwise reads stdin."""
+def run_interview(lang: str, answers: dict[str, str] | None, name: str) -> dict:
+    """Run the adaptive interview. With ``answers`` (question key -> reply) it
+    replays them; otherwise it reads replies from stdin."""
     print(f"\n{BOT}: {interview.UI['intro'][lang]}\n")
     profile: dict = {}
-    scripted = iter(answers) if answers is not None else None
+    asked: set[str] = set()
 
-    for number, question in enumerate(interview.QUESTIONS, start=1):
+    while (question := interview.next_question(profile, asked)) is not None:
+        asked.add(question.key)
+        number = len(asked)
         for _attempt in range(safety.MAX_TOOL_RETRIES):
             print(f"{BOT}: {question.render(lang, number)}")
-            if scripted is not None:
-                reply = next(scripted)
+            if answers is not None:
+                reply = answers[question.key]
                 print(f"{CITIZEN} {name}: {reply}")
             else:
                 reply = input(f"{CITIZEN} {name}: ")
-            safety.audit("answer", "citizen", question=question.key, text=reply)
+            safety.audit("answer", "citizen", question=question.key, text=safety.mask_aadhaar(reply))
             fields = interview.apply_answer(question, reply, lang)
             if fields is not None:
                 profile.update(fields)
@@ -62,7 +65,13 @@ def run_interview(lang: str, answers: list[str] | None, name: str) -> dict:
             # Same cap as for tools: don't loop on a question forever.
             safety.audit("alert_interview_stuck", "system", question=question.key)
             print(f"{BOT}: (skipping this question; a volunteer will follow up)")
+        assumed = interview.apply_skips(profile)
+        if assumed:
+            safety.audit("assumed", "system", fields=assumed)
         print()
+
+    safety.audit("profile_complete", "system", questions_asked=len(asked), fields=sorted(profile))
+    print(f"[log] profile complete after {len(asked)} questions (limit {interview.MAX_QUESTIONS})", file=sys.stderr)
     return profile
 
 

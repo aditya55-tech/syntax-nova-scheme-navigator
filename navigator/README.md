@@ -12,21 +12,24 @@ WhatsApp, voice (Bhashini) and the volunteer dashboard come next.
 
 | Piece | File | Status |
 |---|---|---|
-| Scheme rules (4 schemes, with source links) | `schemes/*.json` | Working; team still has to verify each rule against the official PDF |
+| Scheme rules (15 schemes, with source links) | `schemes/*.json` | Working; team still has to verify each rule against the official source |
 | Rules engine: eligible / maybe / not eligible | `eligibility.py` | Working, tested |
-| Interview: 8 questions in Hindi, Marathi, English | `interview.py` | Working, tested |
+| Adaptive interview: picks the most useful of 13 questions, asks at most 8, in Hindi, Marathi, English | `interview.py` | Working, tested |
+| Golden eval: 50 synthetic profiles, 95% target | `tests/golden/profiles.json` | 50/50 pass; expected answers still need a hand check |
 | Approval queue, audit log, `/pause`, Aadhaar masking | `safety.py` | Working, tested |
 | MCP tool server (FastMCP) | `server.py` | Working, tested |
 | LangGraph agent (Ollama or NEAR AI TEE) | `agent.py` | Wiring tested with a scripted model; needs a real run on Ollama |
 | Terminal demo, no LLM needed | `demo.py` | Working |
 
-Schemes included: PM-KISAN, Mukhyamantri Majhi Ladki Bahin Yojana, PM Shram
-Yogi Maan-dhan (PM-SYM) and Atal Pension Yojana. Month 2 target is 15.
+Schemes included (15): PM-KISAN, Namo Shetkari Mahasanman Nidhi, Mukhyamantri
+Majhi Ladki Bahin Yojana, PM-SYM, Atal Pension Yojana, e-Shram, PM Jan Dhan,
+PMJJBY, PMSBY, MJPJAY with PM-JAY, PM Ujjwala 2.0, Shravanbal old-age pension,
+Ayushman Vay Vandana (70+), PM Matru Vandana and Lek Ladki.
 
 ## How it fits together
 
 ```
-Citizen reply ──► interview.py (8 questions, parsed by code)
+Citizen reply ──► interview.py (adaptive, max 8 questions, parsed by code)
                      │ profile
                      ▼
                eligibility.py ◄── schemes/*.json (rules + source URL + last verified)
@@ -127,11 +130,19 @@ never go to a third-party model.
 
 1. Copy one file in `schemes/` and give it a new `id`.
 2. Write each rule as `field`, `op` (`eq`, `ne`, `gte`, `lte`, `between`, `in`),
-   `value`, and an `explain` text in `en`, `hi` and `mr`.
-3. Set `source_url` to the official guideline or myScheme page, and
+   `value`, and an `explain` text in `en`, `hi` and `mr`. For "one of these is
+   enough" conditions, use an `any` group: `{"any": [check, check], "explain": {...}}`
+   (see `shravanbal.json`).
+3. Set `annual_value_inr` to the yearly cash benefit (0 for insurance, health
+   cover or a registration). The interview uses it to decide which question
+   matters most.
+4. Set `source_url` to the official guideline or myScheme page, and
    `last_verified` to the date you checked it. Set `verified_by_team` to `true`
    once a team member has read the official source.
-4. Add a persona in `personas/` with the answer you expect, and run `pytest`.
+5. If the scheme needs a fact no question asks yet, add a `Question` in
+   `interview.py` (a test fails until you do).
+6. Add golden profiles in `tests/golden/profiles.json` with the answer you
+   worked out from the guideline, and run `pytest`.
 
 Field names the rules can use are the ones `interview.py` and
 `server.check_eligibility` produce.
@@ -143,7 +154,9 @@ Field names the rules can use are the ones `interview.py` and
   guidelines.
 - Occupation decides `owns_farmland`, so a homemaker in a farming family won't
   see PM-KISAN yet. A follow-up question can fix this.
-- Ladki Bahin always asks to confirm "no four-wheeler", and APY always asks to
-  confirm a bank account, because the 8 questions don't cover them.
+- With 13 possible questions and a limit of 8, some facts stay unasked. Those
+  schemes come back as `maybe` with a "please confirm" line for the volunteer.
+- Some poor-household groups (SC/ST, PMAY-G and others for Ujjwala) are not
+  asked; the rule text tells the volunteer to check them.
 - There is no WhatsApp, voice or dashboard yet. `demo.py` prints to the
   terminal instead of sending.

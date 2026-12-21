@@ -1,0 +1,80 @@
+{
+  "id": "e_shram",
+  "level": "central",
+  "name": {
+    "en": "e-Shram card (unorganised workers)",
+    "hi": "ई-श्रम कार्ड (असंगठित मज़दूर)",
+    "mr": "ई-श्रम कार्ड (असंघटित कामगार)"
+  },
+  "benefit": {
+    "en": "Free registration and an e-Shram card (UAN). The government uses it to reach unorganised workers with welfare schemes, and it counts as proof for schemes like PMMVY",
+    "hi": "मुफ़्त पंजीकरण और ई-श्रम कार्ड (UAN)। सरकार इससे असंगठित मज़दूरों तक योजनाएँ पहुँचाती है, और यह PMMVY जैसी योजनाओं में सबूत के तौर पर काम आता है",
+    "mr": "मोफत नोंदणी आणि ई-श्रम कार्ड (UAN). सरकार याद्वारे असंघटित कामगारांपर्यंत योजना पोहोचवते, आणि PMMVY सारख्या योजनांसाठी हे पुरावा म्हणून चालते"
+  },
+  "annual_value_inr": 0,
+  "source_url": "https://eshram.gov.in/faqs",
+  "last_verified": "2026-12-21",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "age",
+      "op": "between",
+      "value": [
+        16,
+        59
+      ],
+      "explain": {
+        "en": "Age between 16 and 59",
+        "hi": "उम्र 16 से 59 साल",
+        "mr": "वय 16 ते 59 वर्षे"
+      }
+    },
+    {
+      "field": "is_unorganised_worker",
+      "op": "eq",
+      "value": true,
+      "explain": {
+        "en": "Works in the unorganised sector (labour, domestic work, vendor, small farmer)",
+        "hi": "असंगठित क्षेत्र में काम (मज़दूरी, घरेलू काम, फेरी, छोटे किसान)",
+        "mr": "असंघटित क्षेत्रात काम (मजुरी, घरकाम, फेरीवाले, लहान शेतकरी)"
+      }
+    },
+    {
+      "field": "epfo_esic_nps_member",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "Not a member of EPFO or ESIC",
+        "hi": "EPFO या ESIC के सदस्य नहीं",
+        "mr": "EPFO किंवा ESIC चे सदस्य नाहीत"
+      }
+    },
+    {
+      "field": "income_tax_payer",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "Does not pay income tax",
+        "hi": "इनकम टैक्स नहीं भरते",
+        "mr": "आयकर भरत नाहीत"
+      }
+    }
+  ],
+  "documents": {
+    "en": [
+      "Aadhaar card",
+      "Mobile number linked to Aadhaar",
+      "Bank account details"
+    ],
+    "hi": [
+      "आधार कार्ड",
+      "आधार से जुड़ा मोबाइल नंबर",
+      "बैंक खाते की जानकारी"
+    ],
+    "mr": [
+      "आधार कार्ड",
+      "आधारशी जोडलेला मोबाईल नंबर",
+      "बँक खात्याची माहिती"
+    ]
+  }
+}
