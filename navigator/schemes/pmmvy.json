@@ -1,0 +1,97 @@
+{
+  "id": "pmmvy",
+  "level": "central",
+  "name": {
+    "en": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+    "hi": "प्रधानमंत्री मातृ वंदना योजना (PMMVY)",
+    "mr": "प्रधानमंत्री मातृ वंदना योजना (PMMVY)"
+  },
+  "benefit": {
+    "en": "₹5,000 in two instalments for the first child (₹6,000 if the second child is a girl)",
+    "hi": "पहले बच्चे के लिए दो किस्तों में ₹5,000 (दूसरी संतान बेटी हो तो ₹6,000)",
+    "mr": "पहिल्या अपत्यासाठी दोन हप्त्यांत ₹5,000 (दुसरे अपत्य मुलगी असल्यास ₹6,000)"
+  },
+  "annual_value_inr": 5000,
+  "source_url": "https://www.myscheme.gov.in/schemes/pmmvy",
+  "last_verified": "2026-12-21",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "gender",
+      "op": "eq",
+      "value": "female",
+      "explain": {
+        "en": "Is a woman",
+        "hi": "महिला हैं",
+        "mr": "स्त्री आहेत"
+      }
+    },
+    {
+      "field": "is_pregnant",
+      "op": "eq",
+      "value": true,
+      "explain": {
+        "en": "Is pregnant now",
+        "hi": "अभी गर्भवती हैं",
+        "mr": "सध्या गर्भवती आहेत"
+      }
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 19,
+      "explain": {
+        "en": "Age 19 or more",
+        "hi": "उम्र 19 साल या ज़्यादा",
+        "mr": "वय 19 वर्षे किंवा जास्त"
+      }
+    },
+    {
+      "any": [
+        {
+          "field": "family_income_annual",
+          "op": "lte",
+          "value": 800000
+        },
+        {
+          "field": "ration_card",
+          "op": "in",
+          "value": [
+            "yellow",
+            "orange"
+          ]
+        },
+        {
+          "field": "is_unorganised_worker",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "explain": {
+        "en": "Family income under ₹8 lakh, or a BPL/NFSA ration card, or an e-Shram worker",
+        "hi": "परिवार की आय ₹8 लाख से कम, या BPL/NFSA राशन कार्ड, या ई-श्रम मज़दूर",
+        "mr": "कुटुंबाचे उत्पन्न ₹8 लाखांपेक्षा कमी, किंवा BPL/NFSA रेशन कार्ड, किंवा ई-श्रम कामगार"
+      }
+    }
+  ],
+  "documents": {
+    "en": [
+      "Aadhaar card",
+      "Bank or post office account linked to Aadhaar",
+      "MCP card (mother and child protection card)",
+      "Proof of eligibility (income certificate, ration card or e-Shram card)"
+    ],
+    "hi": [
+      "आधार कार्ड",
+      "आधार से जुड़ा बैंक या पोस्ट ऑफिस खाता",
+      "MCP कार्ड (माँ और बच्चा सुरक्षा कार्ड)",
+      "पात्रता का सबूत (आय प्रमाणपत्र, राशन कार्ड या ई-श्रम कार्ड)"
+    ],
+    "mr": [
+      "आधार कार्ड",
+      "आधारशी जोडलेले बँक किंवा पोस्ट खाते",
+      "MCP कार्ड (माता व बाल संरक्षण कार्ड)",
+      "पात्रतेचा पुरावा (उत्पन्नाचा दाखला, रेशन कार्ड किंवा ई-श्रम कार्ड)"
+    ]
+  }
+}

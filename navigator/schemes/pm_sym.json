@@ -1,0 +1,67 @@
+{
+  "id": "pm_sym",
+  "level": "central",
+  "name": {
+    "en": "PM Shram Yogi Maan-dhan (PM-SYM)",
+    "hi": "प्रधानमंत्री श्रम योगी मान-धन (PM-SYM)",
+    "mr": "प्रधानमंत्री श्रम योगी मान-धन (PM-SYM)"
+  },
+  "benefit": {
+    "en": "₹3,000 a month pension after age 60; you pay ₹55 to ₹200 a month and the government pays the same amount",
+    "hi": "60 साल के बाद हर महीने ₹3,000 पेंशन; आप ₹55 से ₹200 महीना जमा करते हैं, उतना ही सरकार देती है",
+    "mr": "वयाच्या 60 नंतर दरमहा ₹3,000 पेन्शन; तुम्ही दरमहा ₹55 ते ₹200 भरता, तेवढेच सरकार भरते"
+  },
+  "annual_value_inr": 36000,
+  "source_url": "https://labour.gov.in/pm-sym",
+  "last_verified": "2026-12-20",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "is_unorganised_worker",
+      "op": "eq",
+      "value": true,
+      "explain": {
+        "en": "Works in the unorganised sector (labourer, domestic worker, street vendor, etc.)",
+        "hi": "असंगठित क्षेत्र में काम (मज़दूर, घरेलू कामगार, फेरीवाला आदि)",
+        "mr": "असंघटित क्षेत्रात काम (मजूर, घरकामगार, फेरीवाले इ.)"
+      }
+    },
+    {
+      "field": "age",
+      "op": "between",
+      "value": [18, 40],
+      "explain": {"en": "Age between 18 and 40", "hi": "उम्र 18 से 40 साल", "mr": "वय 18 ते 40 वर्षे"}
+    },
+    {
+      "field": "monthly_income",
+      "op": "lte",
+      "value": 15000,
+      "explain": {
+        "en": "Own monthly income up to ₹15,000",
+        "hi": "अपनी महीने की कमाई ₹15,000 तक",
+        "mr": "स्वतःचे मासिक उत्पन्न ₹15,000 पर्यंत"
+      }
+    },
+    {
+      "field": "income_tax_payer",
+      "op": "eq",
+      "value": false,
+      "explain": {"en": "Does not pay income tax", "hi": "इनकम टैक्स नहीं भरते", "mr": "आयकर भरत नाही"}
+    },
+    {
+      "field": "epfo_esic_nps_member",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "Not a member of EPFO, ESIC or NPS",
+        "hi": "EPFO, ESIC या NPS के सदस्य नहीं",
+        "mr": "EPFO, ESIC किंवा NPS चे सदस्य नाही"
+      }
+    }
+  ],
+  "documents": {
+    "en": ["Aadhaar card", "Savings bank account or Jan Dhan account with IFSC", "Mobile number"],
+    "hi": ["आधार कार्ड", "बचत खाता या जन धन खाता (IFSC के साथ)", "मोबाइल नंबर"],
+    "mr": ["आधार कार्ड", "बचत खाते किंवा जन धन खाते (IFSC सह)", "मोबाईल नंबर"]
+  }
+}

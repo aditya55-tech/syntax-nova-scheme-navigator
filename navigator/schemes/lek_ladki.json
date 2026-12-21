@@ -1,0 +1,86 @@
+{
+  "id": "lek_ladki",
+  "level": "state",
+  "name": {
+    "en": "Lek Ladki Yojana",
+    "hi": "लेक लाडकी योजना",
+    "mr": "लेक लाडकी योजना"
+  },
+  "benefit": {
+    "en": "₹1,01,000 in five instalments from birth to age 18 for a daughter born on or after 1 April 2023",
+    "hi": "1 अप्रैल 2023 या उसके बाद जन्मी बेटी के लिए जन्म से 18 साल तक पाँच किस्तों में ₹1,01,000",
+    "mr": "1 एप्रिल 2023 किंवा त्यानंतर जन्मलेल्या मुलीसाठी जन्मापासून 18 वर्षांपर्यंत पाच हप्त्यांत ₹1,01,000"
+  },
+  "annual_value_inr": 5600,
+  "source_url": "https://www.zpsatara.gov.in/?p=8588",
+  "last_verified": "2026-12-21",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "state",
+      "op": "eq",
+      "value": "maharashtra",
+      "explain": {
+        "en": "Lives in Maharashtra",
+        "hi": "महाराष्ट्र में रहते हैं",
+        "mr": "महाराष्ट्रात राहतात"
+      }
+    },
+    {
+      "field": "has_girl_born_after_apr_2023",
+      "op": "eq",
+      "value": true,
+      "explain": {
+        "en": "Has a daughter born on or after 1 April 2023",
+        "hi": "1 अप्रैल 2023 या उसके बाद जन्मी बेटी है",
+        "mr": "1 एप्रिल 2023 किंवा त्यानंतर जन्मलेली मुलगी आहे"
+      }
+    },
+    {
+      "field": "ration_card",
+      "op": "in",
+      "value": [
+        "yellow",
+        "orange"
+      ],
+      "explain": {
+        "en": "Yellow or orange ration card",
+        "hi": "पीला या केसरी राशन कार्ड",
+        "mr": "पिवळे किंवा केशरी रेशन कार्ड"
+      }
+    },
+    {
+      "field": "family_income_annual",
+      "op": "lte",
+      "value": 100000,
+      "explain": {
+        "en": "Family income up to ₹1 lakh a year",
+        "hi": "परिवार की सालाना आय ₹1 लाख तक",
+        "mr": "कुटुंबाचे वार्षिक उत्पन्न ₹1 लाखापर्यंत"
+      }
+    }
+  ],
+  "documents": {
+    "en": [
+      "Girl's birth certificate",
+      "Yellow or orange ration card",
+      "Income certificate",
+      "Parent's Aadhaar card",
+      "Bank account details"
+    ],
+    "hi": [
+      "बेटी का जन्म प्रमाणपत्र",
+      "पीला या केसरी राशन कार्ड",
+      "आय प्रमाणपत्र",
+      "माता-पिता का आधार कार्ड",
+      "बैंक खाते की जानकारी"
+    ],
+    "mr": [
+      "मुलीचा जन्म दाखला",
+      "पिवळे किंवा केशरी रेशन कार्ड",
+      "उत्पन्नाचा दाखला",
+      "पालकांचे आधार कार्ड",
+      "बँक खात्याची माहिती"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 # Official MCP Python SDK (includes FastMCP and the `mcp dev` inspector CLI)
-mcp[cli]>=1.9
+mcp[cli]>=1.9,<2  # mcp 2.x renamed FastMCP
 # Local LLM via Ollama: the $0 default
 langchain-ollama>=0.3
 # Bridges MCP tools into LangChain/LangGraph tools

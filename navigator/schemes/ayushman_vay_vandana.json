@@ -1,0 +1,41 @@
+{
+  "id": "ayushman_vay_vandana",
+  "level": "central",
+  "name": {
+    "en": "Ayushman Vay Vandana card (PM-JAY for 70+)",
+    "hi": "आयुष्मान वय वंदना कार्ड (70+ के लिए PM-JAY)",
+    "mr": "आयुष्मान वय वंदना कार्ड (70+ साठी PM-JAY)"
+  },
+  "benefit": {
+    "en": "Free hospital treatment up to ₹5 lakh a year for people aged 70 and above, whatever their income",
+    "hi": "70 साल और उससे ऊपर के लोगों को आय की परवाह किए बिना सालाना ₹5 लाख तक मुफ़्त इलाज",
+    "mr": "70 वर्षे व त्यावरील व्यक्तींना उत्पन्न कितीही असले तरी वर्षाला ₹5 लाखांपर्यंत मोफत उपचार"
+  },
+  "annual_value_inr": 0,
+  "source_url": "https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf",
+  "last_verified": "2026-12-21",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 70,
+      "explain": {
+        "en": "Age 70 or more (as on Aadhaar); no income limit",
+        "hi": "उम्र 70 साल या ज़्यादा (आधार के अनुसार); कोई आय सीमा नहीं",
+        "mr": "वय 70 वर्षे किंवा जास्त (आधारनुसार); उत्पन्नाची मर्यादा नाही"
+      }
+    }
+  ],
+  "documents": {
+    "en": [
+      "Aadhaar card (e-KYC)"
+    ],
+    "hi": [
+      "आधार कार्ड (e-KYC)"
+    ],
+    "mr": [
+      "आधार कार्ड (e-KYC)"
+    ]
+  }
+}

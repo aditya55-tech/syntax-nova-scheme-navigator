@@ -1,0 +1,27 @@
+{
+  "name": "Ramesh",
+  "lang": "hi",
+  "about": "Synthetic persona. 52-year-old farmer in Raigad with his own land, earns Rs 9,000 a month, family income Rs 1.2 lakh a year, orange ration card, has a bank account.",
+  "answers": {
+    "age": "52",
+    "gender": "2",
+    "state": "1",
+    "occupation": "1",
+    "monthly_income": "9000",
+    "family_income_annual": "120000",
+    "family_tax_or_govt_job": "4",
+    "has_bank_account": "1",
+    "ration_card": "2",
+    "family_owns_four_wheeler": "2",
+    "household_has_lpg": "1",
+    "is_pregnant": "2",
+    "has_girl_born_after_apr_2023": "2"
+  },
+  "expected": {
+    "pm_kisan": "eligible",
+    "namo_shetkari": "eligible",
+    "mjpjay_pmjay": "eligible",
+    "e_shram": "eligible",
+    "pmsby": "eligible"
+  }
+}

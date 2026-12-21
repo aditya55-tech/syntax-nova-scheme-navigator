@@ -1,0 +1,31 @@
+{
+  "name": "Sunita",
+  "lang": "mr",
+  "about": "Synthetic persona. 34-year-old domestic worker in Navi Mumbai, earns Rs 8,000 a month, family income Rs 1.5 lakh a year, orange ration card, has a bank account and LPG.",
+  "answers": {
+    "age": "३४",
+    "gender": "1",
+    "state": "1",
+    "occupation": "2",
+    "monthly_income": "8000",
+    "family_income_annual": "150000",
+    "family_tax_or_govt_job": "4",
+    "has_bank_account": "1",
+    "ration_card": "2",
+    "family_owns_four_wheeler": "2",
+    "household_has_lpg": "1",
+    "is_pregnant": "2",
+    "has_girl_born_after_apr_2023": "2"
+  },
+  "expected": {
+    "pm_sym": "eligible",
+    "apy": "eligible",
+    "e_shram": "eligible",
+    "mjpjay_pmjay": "eligible",
+    "pmjjby": "eligible",
+    "pmsby": "eligible",
+    "ladki_bahin": "maybe",
+    "pmmvy": "maybe",
+    "pmuy": "maybe"
+  }
+}

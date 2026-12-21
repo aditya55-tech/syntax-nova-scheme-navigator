@@ -1,0 +1,77 @@
+{
+  "id": "namo_shetkari",
+  "level": "state",
+  "name": {
+    "en": "Namo Shetkari Mahasanman Nidhi",
+    "hi": "नमो शेतकरी महासन्मान निधि",
+    "mr": "नमो शेतकरी महासन्मान निधी"
+  },
+  "benefit": {
+    "en": "₹6,000 a year from Maharashtra, paid on top of PM-KISAN",
+    "hi": "महाराष्ट्र सरकार से साल के ₹6,000, PM-KISAN के अलावा",
+    "mr": "महाराष्ट्र शासनाकडून वर्षाला ₹6,000, PM-KISAN शिवाय"
+  },
+  "annual_value_inr": 6000,
+  "source_url": "https://www.myscheme.gov.in/schemes/namo-shetkari-mahasanman-nidhi-yojana",
+  "last_verified": "2026-12-21",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "state",
+      "op": "eq",
+      "value": "maharashtra",
+      "explain": {
+        "en": "Lives in Maharashtra",
+        "hi": "महाराष्ट्र में रहते हैं",
+        "mr": "महाराष्ट्रात राहतात"
+      }
+    },
+    {
+      "field": "owns_farmland",
+      "op": "eq",
+      "value": true,
+      "explain": {
+        "en": "Family owns farmland in its name (registered for PM-KISAN)",
+        "hi": "परिवार के नाम पर खेती की ज़मीन (PM-KISAN में पंजीकृत)",
+        "mr": "कुटुंबाच्या नावावर शेतजमीन (PM-KISAN मध्ये नोंदणी)"
+      }
+    },
+    {
+      "field": "family_income_tax_payer",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "Nobody in the family pays income tax",
+        "hi": "परिवार में कोई इनकम टैक्स नहीं भरता",
+        "mr": "कुटुंबात कोणी आयकर भरत नाही"
+      }
+    },
+    {
+      "field": "family_govt_employee",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "Nobody in the family has a permanent government job",
+        "hi": "परिवार में किसी की पक्की सरकारी नौकरी नहीं",
+        "mr": "कुटुंबात कोणालाही कायम सरकारी नोकरी नाही"
+      }
+    }
+  ],
+  "documents": {
+    "en": [
+      "Aadhaar card",
+      "7/12 land record",
+      "Bank account linked to Aadhaar"
+    ],
+    "hi": [
+      "आधार कार्ड",
+      "7/12 ज़मीन का रिकॉर्ड",
+      "आधार से जुड़ा बैंक खाता"
+    ],
+    "mr": [
+      "आधार कार्ड",
+      "7/12 उतारा",
+      "आधारशी जोडलेले बँक खाते"
+    ]
+  }
+}

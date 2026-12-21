@@ -1,0 +1,51 @@
+{
+  "id": "apy",
+  "level": "central",
+  "name": {
+    "en": "Atal Pension Yojana (APY)",
+    "hi": "अटल पेंशन योजना (APY)",
+    "mr": "अटल पेन्शन योजना (APY)"
+  },
+  "benefit": {
+    "en": "Guaranteed pension of ₹1,000 to ₹5,000 a month after age 60, based on what you contribute",
+    "hi": "60 साल के बाद ₹1,000 से ₹5,000 महीना पक्की पेंशन, आपके योगदान के हिसाब से",
+    "mr": "वयाच्या 60 नंतर तुमच्या योगदानानुसार दरमहा ₹1,000 ते ₹5,000 हमखास पेन्शन"
+  },
+  "annual_value_inr": 12000,
+  "source_url": "https://www.myscheme.gov.in/schemes/apy",
+  "last_verified": "2026-12-20",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "age",
+      "op": "between",
+      "value": [18, 40],
+      "explain": {"en": "Age between 18 and 40", "hi": "उम्र 18 से 40 साल", "mr": "वय 18 ते 40 वर्षे"}
+    },
+    {
+      "field": "income_tax_payer",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "Does not pay income tax (rule since 1 Oct 2022)",
+        "hi": "इनकम टैक्स नहीं भरते (1 अक्टूबर 2022 से नियम)",
+        "mr": "आयकर भरत नाही (1 ऑक्टोबर 2022 पासूनचा नियम)"
+      }
+    },
+    {
+      "field": "has_bank_account",
+      "op": "eq",
+      "value": true,
+      "explain": {
+        "en": "Has a savings bank or post office account",
+        "hi": "बैंक या पोस्ट ऑफिस में बचत खाता है",
+        "mr": "बँक किंवा पोस्टात बचत खाते आहे"
+      }
+    }
+  ],
+  "documents": {
+    "en": ["Aadhaar card", "Savings bank account", "Mobile number"],
+    "hi": ["आधार कार्ड", "बचत बैंक खाता", "मोबाइल नंबर"],
+    "mr": ["आधार कार्ड", "बचत बँक खाते", "मोबाईल नंबर"]
+  }
+}

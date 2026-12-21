@@ -1,0 +1,83 @@
+{
+  "id": "ladki_bahin",
+  "level": "maharashtra",
+  "name": {
+    "en": "Mukhyamantri Majhi Ladki Bahin Yojana",
+    "hi": "मुख्यमंत्री माझी लाडकी बहीण योजना",
+    "mr": "मुख्यमंत्री माझी लाडकी बहीण योजना"
+  },
+  "benefit": {
+    "en": "₹1,500 a month into the woman's own bank account",
+    "hi": "महिला के अपने बैंक खाते में हर महीने ₹1,500",
+    "mr": "महिलेच्या स्वतःच्या बँक खात्यात दरमहा ₹1,500"
+  },
+  "annual_value_inr": 18000,
+  "source_url": "https://www.myscheme.gov.in/schemes/mmlby",
+  "last_verified": "2026-12-20",
+  "verified_by_team": false,
+  "rules": [
+    {
+      "field": "gender",
+      "op": "eq",
+      "value": "female",
+      "explain": {"en": "Applicant is a woman", "hi": "आवेदक महिला है", "mr": "अर्जदार महिला आहे"}
+    },
+    {
+      "field": "state",
+      "op": "eq",
+      "value": "maharashtra",
+      "explain": {"en": "Lives in Maharashtra", "hi": "महाराष्ट्र की निवासी", "mr": "महाराष्ट्राची रहिवासी"}
+    },
+    {
+      "field": "age",
+      "op": "between",
+      "value": [21, 65],
+      "explain": {"en": "Age between 21 and 65", "hi": "उम्र 21 से 65 साल के बीच", "mr": "वय 21 ते 65 वर्षे"}
+    },
+    {
+      "field": "family_income_annual",
+      "op": "lte",
+      "value": 250000,
+      "explain": {
+        "en": "Family income up to ₹2.5 lakh a year",
+        "hi": "परिवार की सालाना आमदनी ₹2.5 लाख तक",
+        "mr": "कुटुंबाचे वार्षिक उत्पन्न ₹2.5 लाखांपर्यंत"
+      }
+    },
+    {
+      "field": "family_income_tax_payer",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "Nobody in the family pays income tax",
+        "hi": "परिवार में कोई इनकम टैक्स नहीं भरता",
+        "mr": "कुटुंबात कोणी आयकर भरत नाही"
+      }
+    },
+    {
+      "field": "family_govt_employee",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "Nobody in the family is a permanent government employee",
+        "hi": "परिवार में कोई स्थायी सरकारी कर्मचारी नहीं है",
+        "mr": "कुटुंबात कोणी कायम सरकारी कर्मचारी नाही"
+      }
+    },
+    {
+      "field": "family_owns_four_wheeler",
+      "op": "eq",
+      "value": false,
+      "explain": {
+        "en": "Family owns no four-wheeler (a tractor is fine)",
+        "hi": "परिवार के पास चार पहिया गाड़ी नहीं है (ट्रैक्टर चलेगा)",
+        "mr": "कुटुंबाकडे चारचाकी वाहन नाही (ट्रॅक्टर चालेल)"
+      }
+    }
+  ],
+  "documents": {
+    "en": ["Aadhaar card", "Maharashtra domicile certificate or ration card", "Income certificate (or yellow/orange ration card)", "Bank passbook", "Photo"],
+    "hi": ["आधार कार्ड", "महाराष्ट्र का अधिवास प्रमाणपत्र या राशन कार्ड", "आय प्रमाणपत्र (या पीला/केसरी राशन कार्ड)", "बैंक पासबुक", "फोटो"],
+    "mr": ["आधार कार्ड", "महाराष्ट्र अधिवास प्रमाणपत्र किंवा रेशन कार्ड", "उत्पन्नाचा दाखला (किंवा पिवळे/केशरी रेशन कार्ड)", "बँक पासबुक", "फोटो"]
+  }
+}
